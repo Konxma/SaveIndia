@@ -1,4 +1,5 @@
 import os
+import sys
 
 # Розміри екрану
 WIDTH = 800
@@ -16,10 +17,13 @@ LANE_WIDTH, LANES = get_lanes(WIDTH)
 PLAYER_SIZE = 150
 ITEM_SIZE = 100
 
-# Автоматичні шляхи до папок
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG_DIR = os.path.join(BASE_DIR, "objekts")   # Твоя папка з картинками
-AUDIO_DIR = os.path.join(BASE_DIR, "musik")   # Твоя папка зі звуками
+# Базова папка — у фрозен .exe ресурси лежать поруч з виконуваним файлом,
+# у dev-режимі — на 2 рівні вище від settings.py
+if getattr(sys, 'frozen', False):
+  BASE_DIR = os.path.dirname(sys.executable)
+else:
+  BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# НОВИЙ ШЛЯХ: Папка з кадрами вибуху
+IMG_DIR = os.path.join(BASE_DIR, "objekts")
+AUDIO_DIR = os.path.join(BASE_DIR, "musik")
 EXPLOSION_IMG_DIR = os.path.join(IMG_DIR, "vubuh")

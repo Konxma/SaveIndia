@@ -1,5 +1,6 @@
 import pygame
 import os
+import sys
 from src.settings import *
 
 
@@ -47,7 +48,7 @@ class Assets:
     except FileNotFoundError as e:
       print(f"ПОМИЛКА: Не знайдено файл картинки: {e}")
       pygame.quit()
-      exit()
+      sys.exit(1)
 
     # --- ШРИФТИ ---
     self.main_font = pygame.font.SysFont("arial", 32, bold=True)
